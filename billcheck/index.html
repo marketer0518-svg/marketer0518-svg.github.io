@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ER &amp; Ambulance Bill Checker — No Surprises Act, In-Network &amp; Medicare Benchmarks (2026)</title>
+<meta name="description" content="Free checker for a US emergency room or ambulance bill: whether the No Surprises Act protects you, what the bill looks like at in-network and Medicare rates, what a ground ambulance can legally bill you, and the deadlines to dispute.">
+<link rel="canonical" href="https://marketer0518-svg.github.io/billcheck/">
+<meta property="og:title" content="ER &amp; Ambulance Bill Checker — What You Actually Owe">
+<meta property="og:description" content="Enter the bill and four facts. See whether federal balance-billing protection applies, what the same ride or visit is worth at in-network and Medicare rates, and what to do next.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marketer0518-svg.github.io/billcheck/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ER &amp; Ambulance Bill Checker">
+<meta name="twitter:description" content="No Surprises Act, in-network and Medicare benchmarks, and the dispute deadlines.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial' font-size='30' font-weight='700' fill='%23f0b34e' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0b1220; --panel:#111b28; --line:#26344a; --text:#e9eef5; --muted:#93a2b6;
+    --amber:#f0b34e; --mint:#49c4a4; --red:#e0705a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--ink);color:var(--text);font:16px/1.55 "Liberation Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--amber)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0b1220,#0e1725)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.2px}
+  .mark{width:30px;height:30px;border-radius:9px;background:var(--amber);color:#0b1220;display:grid;place-items:center;font-weight:800}
+  .brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.6px;text-transform:uppercase}
+  .nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+  .nav a:hover{color:var(--text)}
+  .hero{padding:42px 0 24px}
+  .kicker{color:var(--amber);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-1px;margin:10px 0 14px}
+  .sub{color:#b9c6d6;font-size:clamp(16px,2.2vw,19px);max-width:780px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .badge{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:#c4d0de;background:#0e1826}
+  main{padding:8px 0 40px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.2px}
+  .card .hint{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #1e2b3d}
+  .row:last-of-type{border-bottom:0}
+  .row label{font-size:14px;color:#d6e0ec}
+  .row label span{display:block;color:var(--muted);font-size:11.5px}
+  input[type=number],select{width:150px;background:#0a141f;border:1px solid #2a3a51;border-radius:9px;color:#fff;padding:9px 10px;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+  select{width:230px;text-align:left}
+  input[type=number]:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px}
+  .res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .box{background:#0d1826;border:1px solid #21304a;border-radius:12px;padding:12px}
+  .box .k{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px}
+  .box .v{font-size:24px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin-top:2px}
+  .box .n{color:#8fa0b6;font-size:11.5px;margin-top:2px}
+  .v.amber{color:var(--amber)} .v.mint{color:var(--mint)} .v.red{color:var(--red)}
+  .verdict{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+  .verdict.ok{background:#12302a;border:1px solid #245c4d;color:#bfe8db}
+  .verdict.warn{background:#332a12;border:1px solid #6b551f;color:#f4dfae}
+  .verdict.bad{background:#331a16;border:1px solid #6d3128;color:#f6cdc3}
+  .bars{margin-top:14px}
+  .bar{display:grid;grid-template-columns:104px 1fr 84px;align-items:center;gap:8px;font-size:12.5px;color:#b9c6d6;margin:7px 0}
+  .bar i{display:block;height:9px;border-radius:6px;background:#3b4d66}
+  .bar i.mint{background:linear-gradient(90deg,#49c4a4,#2f8f78)}
+  .bar i.amber{background:linear-gradient(90deg,#f0b34e,#e59a2c)}
+  .bar i.red{background:linear-gradient(90deg,#e0705a,#b4462f)}
+  .bar b{font-variant-numeric:tabular-nums;text-align:right;color:#e9eef5;font-weight:600}
+  .actions{margin-top:14px}
+  .action{display:grid;grid-template-columns:18px 1fr;gap:9px;padding:7px 0;border-bottom:1px solid #1c2a3c;font-size:13.5px;color:#c8d4e2;line-height:1.45}
+  .action:last-child{border-bottom:0}
+  .action .box2{width:15px;height:15px;border:1.4px solid #6f8299;border-radius:3px;margin-top:3px}
+  .action b{color:#fff}
+  .action small{display:block;color:#8fa0b6;font-size:12px;margin-top:1px}
+  .cta{margin-top:18px;background:linear-gradient(135deg,#f0b34e,#e59a2c);color:#20160a;border-radius:16px;padding:18px 20px}
+  .cta h3{margin:0 0 4px;font-size:18px;letter-spacing:-.3px}
+  .cta p{margin:0 0 12px;font-size:13.5px;color:#463209;max-width:640px}
+  .cta a.btn{display:inline-block;background:#0b1220;color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:10px;font-size:14.5px}
+  .cta a.btn:hover{background:#17232f}
+  .cta a.link{display:block;color:#2c1d05;font-size:13px;margin-top:10px;text-decoration:underline}
+  section.info{padding:34px 0 8px;border-top:1px solid var(--line);margin-top:32px}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+  .cols h3{margin:0 0 6px;font-size:16px}
+  .cols p{color:#aebccd;font-size:14px;margin:0}
+  .stepnum{color:var(--amber);font-weight:800;font-size:13px;letter-spacing:1px}
+  .faq{margin-top:24px}
+  .faq details{border-bottom:1px solid var(--line);padding:12px 0}
+  .faq summary{cursor:pointer;font-weight:600;font-size:15.5px}
+  .faq p{color:#aebccd;font-size:14px;margin:8px 0 0}
+  footer{border-top:1px solid var(--line);padding:22px 0 34px;color:#7f8fa4;font-size:12.5px}
+  footer b{color:#b9c6d6}
+  .disclaimer{margin-top:10px;color:#6f7f93;font-size:11.5px}
+  .note{color:var(--muted);font-size:12px;margin-top:10px}
+  .src{font-size:12px;color:#7f8fa4;margin-top:8px}
+  .table{width:100%;border-collapse:collapse;margin-top:10px}
+  .table th,.table td{text-align:left;font-size:13px;padding:7px 8px;border-bottom:1px solid #1e2b3d;color:#c3d0de}
+  .table th{color:#8fa0b6;font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+  .table td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .yes{color:var(--mint);font-weight:700}
+  .no{color:var(--red);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><div class="mark">B</div><div>BillCheck<small>SoloOps · free calculator</small></div></div>
+    <nav class="nav">
+      <a href="#checker">Checker</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div class="kicker">ER &amp; ambulance bill checker · 2026</div>
+  <h1>What that bill is allowed to be.</h1>
+  <p class="sub">Four facts decide almost everything about a hospital or ambulance bill in the US: whether it was emergency care, whether the ride was
+    ground or air, whether you used insurance, and whether you signed a notice and consent form. Enter them with the amount, and see which protection
+    applies, what the same service looks like at in-network and Medicare rates, and what to do first.</p>
+  <div class="badges">
+    <span class="badge">No Surprises Act test</span>
+    <span class="badge">Ground ambulance exception</span>
+    <span class="badge">In-network &amp; Medicare benchmarks</span>
+    <span class="badge">$400 self-pay dispute right</span>
+    <span class="badge">No signup · runs in your browser</span>
+  </div>
+</div>
+
+<main class="wrap" id="checker">
+  <div class="grid">
+
+    <!-- INPUTS -->
+    <div class="card">
+      <h2>1. The bill and four facts</h2>
+      <p class="hint">Pre-filled with the average emergency ground ambulance charge from FAIR Health's 2020 claims study. Change every value.</p>
+
+      <div class="row"><label>What is the bill for? <span>pick the closest match</span></label>
+        <select id="kind">
+          <option value="er">Emergency room or ER physician</option>
+          <option value="ground" selected>Ground ambulance</option>
+          <option value="air">Air ambulance</option>
+          <option value="facility">Hospital outpatient or surgery (in-network)</option>
+          <option value="office">Doctor's office, not a hospital</option>
+        </select></div>
+      <div class="row"><label>Amount on the bill <span>what they are asking you to pay</span></label><input id="bill" type="number" value="1277" step="10" min="0"></div>
+      <div class="row"><label>How are you paying? <span>insurance status for this care</span></label>
+        <select id="cover">
+          <option value="insured" selected>Private insurance, used</option>
+          <option value="selfpay">Have insurance, did not use it</option>
+          <option value="uninsured">No insurance</option>
+          <option value="public">Medicare, Medicaid, TRICARE or VA</option>
+        </select></div>
+      <div class="row"><label>Was the facility in network? <span>hospital, ER or surgery centre</span></label>
+        <select id="network">
+          <option value="in" selected>In network</option>
+          <option value="out">Out of network</option>
+          <option value="unknown">Not sure</option>
+        </select></div>
+      <div class="row"><label>Did you sign a notice and consent form? <span>separate form before out-of-network care</span></label>
+        <select id="consent">
+          <option value="no" selected>No</option>
+          <option value="yes">Yes</option>
+          <option value="unknown">Not sure</option>
+        </select></div>
+
+      <details style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px" open>
+        <summary style="cursor:pointer;color:var(--muted);font-size:13px;padding:4px 0">Insurance cost-sharing and state (optional)</summary>
+        <div class="row"><label>Your copay <span>fixed amount for an ER visit</span></label><input id="copay" type="number" value="250" step="25" min="0"></div>
+        <div class="row"><label>Coinsurance <span>your share of the allowed amount</span></label><input id="coins" type="number" value="20" step="5" min="0" max="100"></div>
+        <div class="row"><label>Deductible still owed <span>remaining for this year</span></label><input id="ded" type="number" value="0" step="100" min="0"></div>
+        <div class="row"><label>State <span>matters for ground ambulance rules</span></label>
+          <select id="state">
+            <option value="">Not listed / prefer not to say</option>
+            <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option>
+            <option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>Florida</option><option>Georgia</option>
+            <option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+            <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option>
+            <option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option>
+            <option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option>
+            <option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+            <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option>
+            <option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option>
+            <option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option><option>District of Columbia</option>
+          </select></div>
+        <div class="row"><label>Good Faith Estimate received <span>self-pay only; leave 0 if none</span></label><input id="gfe" type="number" value="0" step="10" min="0"></div>
+      </details>
+      <p class="note">Nothing here is stored or sent anywhere. The benchmarks are national averages, not a valuation of your specific treatment.</p>
+    </div>
+
+    <!-- RESULTS -->
+    <div>
+      <div class="card">
+        <h2>2. Which protection applies</h2>
+        <p class="hint">The No Surprises Act covers emergency care and air ambulances; it leaves ground ambulances out.</p>
+        <div class="verdict warn" id="protect">Ground ambulance: no federal balance-billing protection.</div>
+
+        <div class="res" style="margin-top:12px">
+          <div class="box"><div class="k" id="capLabel">Most you can be asked to pay</div><div class="v mint" id="rCap">$0</div><div class="n" id="rCapN">in-network cost-sharing</div></div>
+          <div class="box"><div class="k">Above that</div><div class="v amber" id="rOver">$1,277</div><div class="n" id="rOverN">is a balance bill, not yours to pay</div></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h2>3. What the same service is worth</h2>
+        <p class="hint">Your bill against the published averages for emergency ground ambulance (2020 claims, base fee only).</p>
+        <div class="bars">
+          <div class="bar"><span>Your bill</span><i class="red" id="bBill" style="width:100%"></i><b id="bBillV">$1,277</b></div>
+          <div class="bar"><span>In-network rate</span><i class="mint" id="bNet" style="width:59%"></i><b id="bNetV">$758</b></div>
+          <div class="bar"><span>Medicare pays</span><i class="amber" id="bMed" style="width:36%"></i><b id="bMedV">$463</b></div>
+        </div>
+        <div class="res" style="margin-top:12px">
+          <div class="box"><div class="k">At the in-network ratio</div><div class="v mint" id="rFair">$758</div><div class="n" id="rFairN">59.4% of your bill</div></div>
+          <div class="box"><div class="k">At the Medicare ratio</div><div class="v amber" id="rMed">$463</div><div class="n" id="rMedN">36.3% of your bill</div></div>
+          <div class="box" style="grid-column:1/-1;background:#101d18;border-color:#284a3d">
+            <div class="k">Potential reduction, bill → in-network ratio</div>
+            <div class="v mint" id="rSave">$519</div>
+            <div class="n" id="rSaveN">an estimate of the gap, not a promise of what a provider will accept</div>
+          </div>
+        </div>
+        <p class="src">FAIR Health, <i>Ground Ambulance Services in the United States</i> (Feb. 2022), Figure 2: average charge $1,277, average in-network allowed amount $758,
+          average Medicare payment $463 for emergency ALS ground transport, base fee only. Ratios are applied to your bill as an estimate.</p>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h2>4. What to do, in order</h2>
+        <div class="actions" id="actions"></div>
+        <div class="verdict ok" id="deadline">The four deadlines that matter are on the checklist.</div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta">
+        <h3>The full checklist is free</h3>
+        <p>12 pages: the triage, the itemized-bill request, the EOB, the No Surprises Act table, the six moves, the ground ambulance gap, charity care,
+          the $400 dispute right, and the phone scripts you can read out loud.</p>
+        <a class="btn" href="https://sololedger2026.gumroad.com/l/er-ambulance-bill-dispute-checklist" rel="noopener">Get the free checklist — $0</a>
+        <a class="link" href="https://marketer0518-svg.github.io/" rel="noopener">All eight free SoloOps calculators →</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="info" id="how">
+    <h2 style="font-size:22px;margin:0 0 6px">Why four facts decide it</h2>
+    <p style="color:#aebccd;margin:0 0 18px;max-width:800px">US billing law is not one rule. It is a set of rules attached to the kind of care and the kind of
+      transport, and the gaps between them are where the largest bills live.</p>
+    <div class="cols">
+      <div><div class="stepnum">RULE 1</div><h3>Emergency care</h3><p>At a hospital ER, a freestanding emergency department, or in post-stabilization care, your cost-sharing is the in-network amount and the provider may not balance bill you. No prior authorization either.</p></div>
+      <div><div class="stepnum">RULE 2</div><h3>Air, not ground</h3><p>Air ambulance is covered by federal protection. Ground ambulance is not — CMS says plainly that it may still charge out-of-network rates unless a state law says otherwise.</p></div>
+      <div><div class="stepnum">RULE 3</div><h3>Self-pay</h3><p>If you did not use insurance, a Good Faith Estimate applies to scheduled care, and a bill $400 or more above it can go to an independent reviewer within 120 days.</p></div>
+    </div>
+    <p class="src">Sources: CMS, <i>Know your medical bill rights when using insurance</i> and <i>…when not using insurance</i> (updated Oct. 2026); CMS, <i>Action plan: Ground ambulance bill</i>;
+      CMS, <i>Dispute a medical bill</i>; FAIR Health (2022, 2023); Chhabra et al., <i>Health Affairs</i> (2020); IRC §501(r)(4)–(5).</p>
+  </section>
+
+  <section class="info faq" id="faq">
+    <h2 style="font-size:22px;margin:0 0 6px">Questions people ask</h2>
+    <details><summary>Is a ground ambulance really not covered by the No Surprises Act?</summary><p>Correct. CMS states that ground ambulance services are generally not covered by the billing protections of the No Surprises Act, and may still charge
+      out-of-network rates unless a state law provides otherwise. The federal advisory committee on the subject recommended in March 2024 that Congress close the gap; as of December 2026 it has not.</p></details>
+    <details><summary>Does the "most you can be asked to pay" figure include my deductible?</summary><p>Yes, when you enter the deductible still owed. For protected care, cost-sharing — copay, coinsurance and deductible — is calculated at the in-network
+      rate. Leave the deductible at zero once it is met for the year.</p></details>
+    <details><summary>What if the facility was out of network?</summary><p>Emergency care at an out-of-network hospital is still protected: the emergency services themselves are billed at in-network cost-sharing. What loses protection is
+      non-emergency care at an out-of-network facility, or care you signed a notice and consent form for.</p></details>
+    <details><summary>How exact is the in-network and Medicare estimate?</summary><p>It is a ratio, not a price. FAIR Health's national averages for emergency ALS ground transport were $1,277 billed, $758 allowed in network and $463 paid by Medicare
+      for the same service. Applying those ratios to a different bill gives an order of magnitude — useful in a phone call, not a substitute for your own EOB.</p></details>
+    <details><summary>What is the first call?</summary><p>For a protected bill, the insurer: ask for the claim to be reprocessed as an emergency or in-network claim. For a ground ambulance or an uninsured bill,
+      the provider's billing department: ask for the itemized statement and the self-pay rate, and ask for the account to be held while you dispute. The CMS help desk,
+      1-800-985-3059, will tell you which path fits.</p></details>
+    <details><summary>Is this medical or legal advice?</summary><p>No. It is general information about federal billing rules. State laws differ, and Medicare, Medicaid, TRICARE and the VA have their own appeals
+      processes. For a significant amount, a patient advocate or attorney is worth the call.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>BillCheck</b> · a SoloOps tool · 2026 edition
+    <div class="disclaimer">Estimates and general information only. Not medical, legal, insurance or financial advice. National averages describe large groups of claims, not your
+      treatment. Confirm anything you rely on with the primary source, and with a professional where the amount is significant.</div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "ER & Ambulance Bill Checker — No Surprises Act, In-Network & Medicare Benchmarks",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any (web browser)",
+      "url": "https://marketer0518-svg.github.io/billcheck/",
+      "description": "Free checker for an emergency room or ambulance bill: whether the No Surprises Act protects you, the most you can be asked to pay, and what the same service looks like at in-network and Medicare rates.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "SoloOps" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Is a ground ambulance covered by the No Surprises Act?","acceptedAnswer":{"@type":"Answer","text":"No. CMS states that ground ambulance services are generally not covered by the billing protections of the No Surprises Act and may still charge out-of-network rates unless a state law provides otherwise."}},
+        {"@type":"Question","name":"What can I be asked to pay for protected emergency care?","acceptedAnswer":{"@type":"Answer","text":"Your in-network cost-sharing — copay, coinsurance and deductible calculated at the in-network rate. The provider may not balance bill the difference."}},
+        {"@type":"Question","name":"When can an uninsured bill be disputed?","acceptedAnswer":{"@type":"Answer","text":"When the bill from one provider or facility is at least $400 more than the Good Faith Estimate, within 120 days of the initial bill, with a $25 fee that is deducted from what you owe if you win."}},
+        {"@type":"Question","name":"Is the checker free?","acceptedAnswer":{"@type":"Answer","text":"Yes, and it runs entirely in your browser. Nothing you enter is sent anywhere."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var el = {};
+  ["kind","bill","cover","network","consent","copay","coins","ded","state","gfe"]
+    .forEach(function(id){ el[id] = document.getElementById(id); });
+
+  function val(id){ return el[id].value; }
+  function num(id){ var v = parseFloat(el[id].value); return isFinite(v) ? v : 0; }
+  function m0(v){ return "$" + Math.round(v).toLocaleString("en-US"); }
+  function pct(v){ return (v*100).toFixed(1) + "%"; }
+
+  // CMS action-plan list of states with ground ambulance billing protections (page updated Oct 2026)
+  var AMB_STATES = ["Colorado","Delaware","Florida","Illinois","Maine","Maryland","New York","Ohio","Vermont","West Virginia"];
+
+  // FAIR Health 2020 emergency ALS ground transport averages
+  var AVG_BILL = 1277, AVG_NET = 758, AVG_MED = 463;
+  var RATIO_NET = AVG_NET / AVG_BILL;   // 0.5936
+  var RATIO_MED = AVG_MED / AVG_BILL;   // 0.3626
+
+  function addAction(bold, small){ return {bold: bold, small: small || ""}; }
+
+  function calc(){
+    var kind = val("kind"), bill = num("bill"), cover = val("cover"), network = val("network"),
+        consent = val("consent"), copay = num("copay"), coins = num("coins")/100, ded = num("ded"),
+        state = val("state"), gfe = num("gfe");
+
+    var isEmergency = (kind === "er");
+    var isGround = (kind === "ground");
+    var isAir = (kind === "air");
+    var isFacility = (kind === "facility");
+    var selfPay = (cover === "selfpay" || cover === "uninsured");
+    var publicCover = (cover === "public");
+
+    // protection logic
+    var protectedCare = false, reason = "", protectedBy = "";
+    if (publicCover){
+      protectedCare = true; protectedBy = "your public plan's own rules";
+      reason = "Medicare, Medicaid, TRICARE and VA have their own limits on out-of-network billing and their own appeal process. Use the plan's appeal route.";
+    } else if (selfPay){
+      protectedCare = false;
+      reason = "You did not use insurance, so the balance-billing rules do not apply. The Good Faith Estimate and the $400 dispute right do.";
+    } else if (consent === "yes"){
+      protectedCare = false;
+      reason = "A signed notice and consent form gives up the federal balance-billing protection for that care. Negotiation is the route.";
+    } else if (isEmergency && network !== "out"){
+      protectedCare = true; protectedBy = "the No Surprises Act";
+      reason = "Emergency care is billed at in-network cost-sharing, and the provider may not bill you the difference — whatever the network status of the clinician.";
+    } else if (isEmergency && network === "out"){
+      protectedCare = true; protectedBy = "the No Surprises Act";
+      reason = "Emergency services at an out-of-network hospital are still protected: in-network cost-sharing, no balance bill, no prior authorization.";
+    } else if (isAir){
+      protectedCare = true; protectedBy = "the No Surprises Act";
+      reason = "Air ambulance is one of the four things the federal law covers. Cost-sharing is the in-network amount.";
+    } else if (isFacility && network === "in"){
+      protectedCare = true; protectedBy = "the No Surprises Act";
+      reason = "Care at an in-network hospital, outpatient department or surgery centre is protected even when the clinician is out of network — unless you signed a consent form.";
+    } else if (isGround){
+      protectedCare = false;
+      reason = "Ground ambulance is the exception: the federal law does not cover it, so the provider may bill the out-of-network difference.";
+    } else {
+      protectedCare = false;
+      reason = "A doctor's office that is not a hospital outpatient department is outside the federal protections. The bill is a negotiation.";
+    }
+
+    // verdict box
+    var pv = document.getElementById("protect");
+    if (protectedCare && !selfPay && !publicCover){
+      pv.className = "verdict ok";
+      pv.textContent = "Protected by " + protectedBy + ". " + reason;
+    } else if (publicCover){
+      pv.className = "verdict warn";
+      pv.textContent = "Public coverage: " + reason;
+    } else if (isGround){
+      var stateLine = "";
+      if (state && AMB_STATES.indexOf(state) >= 0){
+        stateLine = " " + state + " is on the CMS list of states with ground ambulance billing protections — cite the state rule when you call.";
+      } else if (state){
+        stateLine = " " + state + " is not on the CMS list of states with ground ambulance protections, so check with the state insurance department.";
+      }
+      pv.className = "verdict bad";
+      pv.textContent = reason + stateLine;
+    } else {
+      pv.className = "verdict warn";
+      pv.textContent = reason;
+    }
+
+    // cap and balance
+    var fair = bill * RATIO_NET, med = bill * RATIO_MED;
+    var cap, capNote, overNote;
+    if (publicCover){
+      cap = bill;
+      capNote = "your public plan's own rules apply";
+      overNote = "is handled through the plan's appeal process";
+    } else if (selfPay){
+      cap = gfe > 0 ? Math.min(gfe, bill) : bill;
+      capNote = gfe > 0 ? "your Good Faith Estimate" : "no estimate entered — ask for one";
+      overNote = "is what you would be negotiating down";
+    } else if (protectedCare){
+      var allowed = bill; // conservative: assume the plan allows the billed amount
+      cap = Math.min(bill, copay + (allowed - Math.min(ded, allowed)) * coins + Math.min(ded, allowed));
+      capNote = "copay + coinsurance + deductible, at the in-network rate";
+      overNote = "is a balance bill the provider may not collect";
+    } else if (isGround || isAir){
+      cap = Math.min(bill, fair);
+      capNote = "the in-network ratio for the same service";
+      overNote = "is what you would be negotiating down";
+    } else {
+      cap = bill;
+      capNote = "no federal cap applies to this bill";
+      overNote = "is what you would be negotiating down";
+    }
+    cap = Math.max(0, Math.min(cap, bill));
+    var over = Math.max(bill - cap, 0);
+
+    var capHard = (!selfPay && !publicCover && protectedCare);
+    document.getElementById("capLabel").textContent = capHard
+      ? "Most you can be asked to pay"
+      : (publicCover ? "Amount under review" : "Target to negotiate toward");
+
+    document.getElementById("rCap").textContent = m0(cap);
+    document.getElementById("rCapN").textContent = capNote;
+    var overEl = document.getElementById("rOver");
+    overEl.textContent = m0(over);
+    overEl.className = "v " + (over <= 0 ? "mint" : "amber");
+    document.getElementById("rOverN").textContent = overNote;
+
+    // benchmarks — published for ambulance; for other services scaled and labelled as an order of magnitude
+    document.getElementById("bBillV").textContent = m0(bill);
+    document.getElementById("bNetV").textContent = m0(fair);
+    document.getElementById("bMedV").textContent = m0(med);
+    var maxB = Math.max(bill, 1);
+    document.getElementById("bBill").style.width = "100%";
+    document.getElementById("bNet").style.width = Math.min(100, fair/maxB*100).toFixed(1) + "%";
+    document.getElementById("bMed").style.width = Math.min(100, med/maxB*100).toFixed(1) + "%";
+    document.getElementById("rFair").textContent = m0(fair);
+    document.getElementById("rFairN").textContent = pct(RATIO_NET) + " of your bill";
+    document.getElementById("rMed").textContent = m0(med);
+    document.getElementById("rMedN").textContent = pct(RATIO_MED) + " of your bill";
+    var save = bill - fair;
+    document.getElementById("rSave").textContent = m0(Math.max(save, 0));
+    document.getElementById("rSaveN").textContent = isGround
+      ? "the gap between your bill and the in-network ratio for the same service"
+      : "scaled from the ambulance study — an order of magnitude, not a quote";
+
+    // actions
+    var acts = [];
+    acts.push(addAction("Do not pay the full balance yet.",
+      "A refund is harder to get than a correction. Pay only what you can defend."));
+    acts.push(addAction("Ask for the itemized statement, in writing.",
+      isGround ? "Include the run report: origin, destination, loaded miles, ALS or BLS." : "CPT and HCPCS codes, revenue codes, units, and the rendering provider's NPI."));
+    if (!selfPay) acts.push(addAction("Get the EOB and read it before the bill.",
+      "Allowed amount, plan paid, patient responsibility, and any denial code."));
+
+    if (protectedCare && !selfPay && !publicCover){
+      acts.push(addAction("Call the insurer and ask for reprocessing as an emergency / in-network claim.",
+        "Say \"No Surprises Act\" and the date of service. Take the reference number."));
+      acts.push(addAction("Tell the provider in writing that the balance is not billable.",
+        "Ask for the account to be held and kept out of collections while it is reviewed."));
+      acts.push(addAction("Escalate to the No Surprises Help Desk: 1-800-985-3059.",
+        "Seven days a week, free, over 350 languages. A state insurance department complaint runs in parallel."));
+      acts.push(addAction("If the plan denies it twice, request external review.",
+        "You generally have 180 days to appeal a denial, and about four months after the final internal denial for external review."));
+    } else if (isGround && !selfPay){
+      acts.push(addAction("Ask for the self-pay or uninsured rate in writing.",
+        "The bill is a list price. Ask what they accept as payment in full."));
+      acts.push(addAction("Check for a resident waiver or municipal subsidy.",
+        "Many city and county EMS services bill insurance and waive the balance for residents."));
+      if (state && AMB_STATES.indexOf(state) >= 0){
+        acts.push(addAction("Cite " + state + "'s ground ambulance protection.",
+          "CMS lists it among the states with ground ambulance billing protections."));
+      } else {
+        acts.push(addAction("Ask your state insurance department whether a ground ambulance rule applies.",
+        "Some states have acted since the CMS list was written."));
+      }
+      acts.push(addAction("Ask for a payment plan with no interest.",
+        "Amount, day of month, number of payments, and that nothing goes to collections while you keep to it."));
+    } else if (selfPay){
+      if (gfe > 0 && bill - gfe >= 400){
+        acts.push(addAction("You can dispute this bill as a self-pay patient.",
+          "The bill is at least $400 above your Good Faith Estimate: independent review within 120 days of the initial bill, $25 fee (refunded into what you owe if you win)."));
+      } else if (gfe <= 0){
+        acts.push(addAction("Request a Good Faith Estimate and the self-pay rate.",
+          "Then the $400 test can be run. Without an estimate, negotiation is the route."));
+      }
+      acts.push(addAction("Ask to be screened for financial assistance.",
+        "Nonprofit hospitals must have a policy under IRC 501(r), and FAP-eligible patients cannot be charged more than the amounts generally billed to insured patients."));
+      acts.push(addAction("Ask for the hospital's price transparency file.",
+        "Published under 45 CFR Part 180: the cash price for your exact code is a better anchor than the list price."));
+      acts.push(addAction("Never put a disputed bill on a credit card.",
+        "It converts a billing dispute into consumer debt at 20%+ interest and removes the leverage."));
+    } else if (publicCover){
+      acts.push(addAction("Use the plan's own appeal process.",
+        "Medicare, Medicaid, TRICARE and the VA have appeal rights that pre-date the No Surprises Act."));
+      acts.push(addAction("Ask for the itemized statement and the plan's payment record.",
+        "Compare what the plan paid with what you are being asked for."));
+    } else {
+      acts.push(addAction("Ask for the self-pay rate and a payment plan.",
+        "No federal cap applies here, so the price is negotiable."));
+      acts.push(addAction("Ask for financial assistance screening.",
+        "Nonprofit hospitals must have a written policy under IRC 501(r)."));
+    }
+    acts.push(addAction("Keep a call log.", "Date, representative, reference number — the file is what protects you."));
+
+    var host = document.getElementById("actions");
+    host.innerHTML = "";
+    acts.forEach(function(a){
+      var d = document.createElement("div");
+      d.className = "action";
+      var c = document.createElement("span");
+      c.className = "box2";
+      var t = document.createElement("div");
+      var b = document.createElement("b");
+      b.textContent = a.bold;
+      t.appendChild(b);
+      if (a.small){
+        var s = document.createElement("small");
+        s.textContent = a.small;
+        t.appendChild(s);
+      }
+      d.appendChild(c); d.appendChild(t); host.appendChild(d);
+    });
+
+    var dl = document.getElementById("deadline");
+    if (selfPay){
+      dl.className = "verdict warn";
+      dl.textContent = "Deadlines: 120 days from the initial bill to start a self-pay dispute · $25 fee · ask for the Good Faith Estimate before any payment.";
+    } else if (protectedCare && !publicCover){
+      dl.className = "verdict ok";
+      dl.textContent = "Deadlines: 180 days to file an internal appeal · about four months after the final denial for external review · hold dates on every call.";
+    } else {
+      dl.className = "verdict warn";
+      dl.textContent = "Deadlines: ask for the account to be held in writing · request debt validation within 30 days if a collector calls · never let silence run.";
+    }
+  }
+
+  Object.keys(el).forEach(function(k){
+    el[k].addEventListener("input", calc);
+    el[k].addEventListener("change", calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
