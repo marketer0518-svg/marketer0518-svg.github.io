@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBA 7(a) Acquisition Calculator — Does the deal clear 1.25x? (2026)</title>
+<meta name="description" content="Free SBA 7(a) business acquisition calculator for 2026: rebuild the seller's SDE, apply the 10% equity injection and the standby seller-note cap, and see the DSCR against the 1.25x floor from SOP 50 10 8.1 — plus the highest price the debt can carry.">
+<link rel="canonical" href="https://marketer0518-svg.github.io/dealcheck/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SBA 7(a) Acquisition Calculator — 1.25x DSCR test">
+<meta property="og:description" content="Turn a seller's SDE into the EBITDA a lender will accept, then see whether the price clears 1.25x — and the highest price that does. Free, no signup.">
+<meta property="og:url" content="https://marketer0518-svg.github.io/dealcheck/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1220'/%3E%3Cpath d='M8 22 L14 15 L18 19 L24 10' stroke='%230E6BA8' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#0B1220;--ink2:#1E2A3A;--accent:#0E6BA8;--soft:#E6F0F9;--paper:#F7F9FC;--line:#DBE3EE;
+--muted:#5B6672;--ok:#2E7D5B;--bad:#C0392B;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:#16202e;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:#e9eef5}
+header .wrap{padding:16px 18px 26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+.mark{width:26px;height:26px;border-radius:6px;background:#0E6BA8;position:relative}
+.mark:after{content:"";position:absolute;left:6px;top:12px;width:14px;height:3px;background:#fff;transform:rotate(-28deg)}
+h1{font-size:1.7rem;line-height:1.22;margin:18px 0 8px;letter-spacing:-.3px}
+.lede{margin:0;color:#c3d2e6;max-width:60ch}
+.pill{display:inline-block;margin-top:14px;font-size:.76rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:#7fb3dd;color:#0B1220;border-radius:99px;padding:4px 10px}
+main{padding:26px 0 10px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.grid{grid-template-columns:1.05fr .95fr;align-items:start}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px}
+.card h2{font-size:1rem;margin:0 0 2px}
+.card .sub{margin:0 0 12px;color:var(--muted);font-size:.86rem}
+.field{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin-bottom:7px}
+.field label{font-size:.86rem;color:#2b3a4d}
+.field input{width:100%;padding:7px 9px;border:1px solid #b9c8da;border-radius:8px;background:#DCEBFA;
+font:inherit;font-size:.9rem;font-weight:600;color:#12406e;text-align:right}
+.field input:focus{outline:2px solid #7fb3dd;outline-offset:1px}
+.sec{font-size:.72rem;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--accent);margin:14px 0 7px;border-top:1px solid var(--line);padding-top:10px}
+.res{background:#0B1220;color:#e9eef5;border-radius:var(--radius);padding:18px}
+.res .k{font-size:.72rem;letter-spacing:1.2px;text-transform:uppercase;color:#8fb6d8;font-weight:700}
+.res .dscr{font-size:3rem;font-weight:800;letter-spacing:-1.5px;line-height:1}
+.verdict{margin-top:8px;font-weight:700;font-size:.95rem;padding:7px 10px;border-radius:8px;display:inline-block}
+.pass{background:#1f5c43;color:#d8f3e5}
+.fail{background:#6d2318;color:#ffd9d2}
+.rows{margin-top:14px;border-top:1px solid #24314a}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #1b273a;font-size:.88rem}
+.row span:first-child{color:#b9c6d6}
+.row b{font-variant-numeric:tabular-nums}
+.big{font-size:1.35rem;font-weight:800;letter-spacing:-.4px}
+.note{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.cta{background:#fff;border:1px solid #e3cfa9;border-left:4px solid #C2761A;border-radius:12px;padding:14px 16px;margin:18px 0}
+.cta b{display:block;font-size:1rem;margin-bottom:3px}
+.cta p{margin:0 0 10px;font-size:.9rem;color:#33445c}
+.btn{display:inline-block;background:#0B1220;color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;padding:10px 15px;border-radius:9px}
+.btn:hover{background:#1E2A3A}
+h2.section{font-size:1.15rem;margin:28px 0 8px}
+.faq{border-top:1px solid var(--line);padding-top:6px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details p{margin:8px 0 0;font-size:.9rem;color:#33445c}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:18px 0 34px;font-size:.84rem;color:var(--muted)}
+.warnbox{background:#fdf4f2;border-left:3px solid var(--bad);padding:10px 12px;border-radius:6px;font-size:.86rem;margin:12px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>DealCheck · SoloOps</span></div>
+    <h1>Does this business clear 1.25x?</h1>
+    <p class="lede">Type the seller's numbers. DealCheck rebuilds the SDE the way a lender will, applies the 10% injection
+      and the standby note cap, and tells you the highest price the debt can carry under SOP 50 10 8.1.</p>
+    <span class="pill">Free · SBA 7(a) · 2026 rules</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>The deal</h2>
+      <p class="sub">Blue fields are inputs. Everything recalculates as you type.</p>
+
+      <div class="sec">Price and earnings (trailing twelve months)</div>
+      <div class="field"><label for="ask">Asking price — business only, no real estate</label><input id="ask" type="number" value="795000" min="0" step="1000"></div>
+      <div class="field"><label for="rev">Revenue</label><input id="rev" type="number" value="1420000" min="0" step="1000"></div>
+      <div class="field"><label for="ni">Net income before tax</label><input id="ni" type="number" value="96000" step="1000"></div>
+      <div class="field"><label for="int">Interest expense</label><input id="int" type="number" value="8400" step="100"></div>
+      <div class="field"><label for="da">Depreciation &amp; amortisation</label><input id="da" type="number" value="14200" step="100"></div>
+
+      <div class="sec">What the seller adds back</div>
+      <div class="field"><label for="owner">Owner total compensation</label><input id="owner" type="number" value="96000" step="1000"></div>
+      <div class="field"><label for="mgr">Market salary to replace the owner</label><input id="mgr" type="number" value="72000" step="1000"></div>
+      <div class="field"><label for="disc">One-time and discretionary expenses</label><input id="disc" type="number" value="28500" step="500"></div>
+
+      <div class="sec">What you subtract (the lender will)</div>
+      <div class="field"><label for="capex">Deferred capex reserve per year</label><input id="capex" type="number" value="12000" step="500"></div>
+      <div class="field"><label for="health">Understated health / benefits</label><input id="health" type="number" value="4800" step="100"></div>
+      <div class="field"><label for="rent">Rent step-up at renewal</label><input id="rent" type="number" value="6000" step="500"></div>
+
+      <div class="sec">Financing</div>
+      <div class="field"><label for="closing">Closing costs</label><input id="closing" type="number" value="35000" step="1000"></div>
+      <div class="field"><label for="wc">Working capital at closing</label><input id="wc" type="number" value="25000" step="1000"></div>
+      <div class="field"><label for="eq">Equity injection (% of project)</label><input id="eq" type="number" value="0.10" step="0.01" min="0.1" max="1"></div>
+      <div class="field"><label for="standby">Seller note on full standby</label><input id="standby" type="number" value="60000" step="1000"></div>
+      <div class="field"><label for="term">Term (years)</label><input id="term" type="number" value="10" step="1" min="1" max="10"></div>
+      <div class="field"><label for="rate">All-in interest rate</label><input id="rate" type="number" value="0.1025" step="0.0025" min="0" max="0.3"></div>
+    </section>
+
+    <section>
+      <div class="res">
+        <div class="k">Debt service coverage — 1.25x floor</div>
+        <div class="dscr" id="rDscr">1.20x</div>
+        <div class="verdict fail" id="rVerdict">Below 1.25x — the loan does not clear</div>
+        <div class="rows">
+          <div class="row"><span>EBITDA (TTM)</span><b id="rEbitda">$118,600</b></div>
+          <div class="row"><span>Seller's claimed SDE</span><b id="rSde">$243,100</b></div>
+          <div class="row"><span>Adjusted EBITDA (lender basis)</span><b id="rAdj">$148,300</b></div>
+          <div class="row"><span>SDE to an owner-operator</span><b id="rBuyerSde">$220,300</b></div>
+          <div class="row"><span>Total project cost</span><b id="rProject">$855,000</b></div>
+          <div class="row"><span>Equity required (10%)</span><b id="rEquity">$85,500</b></div>
+          <div class="row"><span>Most a standby note can count</span><b id="rStandbyCap">$42,750</b></div>
+          <div class="row"><span>Cash equity you must show</span><b id="rCash">$42,750</b></div>
+          <div class="row"><span>SBA loan, fee included</span><b id="rLoan">$772,529</b></div>
+          <div class="row"><span>Upfront guaranty fee</span><b id="rFee">$20,279</b></div>
+          <div class="row"><span>Annual debt service</span><b id="rDs">$123,795</b></div>
+          <div class="row"><span>Highest price that clears 1.25x</span><b class="big" id="rMax">$762,025</b></div>
+          <div class="row"><span>Distance from the ask</span><b id="rGap">$32,975 over</b></div>
+          <div class="row"><span>Market value at 2.30x SDE (Q3 2026)</span><b id="rMarket">$506,690</b></div>
+        </div>
+        <p class="note" style="color:#9fb3c8">Estimates only. Not an appraisal, a credit decision, or financial, tax or legal advice.</p>
+      </div>
+
+      <div class="warnbox" id="ruleNote">The 1.25x floor applies to an Initial Acquisition. A Business Expansion
+        is tested at 1.15x. Projections may be reviewed but cannot carry the test.</div>
+
+      <div class="cta">
+        <b>This is the one-page version.</b>
+        <p>The $59 DealCheck workbook adds the full SDE normalizer, the sources-and-uses build, the fee and rate
+          ceiling table, a five-year cash flow, a price × EBITDA sensitivity grid, an offer ladder, and 71 diligence items —
+          all live formulas you can audit.</p>
+        <a class="btn" href="https://sololedger2026.gumroad.com/l/dealcheck">Get the workbook — $59 →</a>
+      </div>
+    </section>
+  </div>
+
+  <h2 class="section">How this number is built</h2>
+  <p>Coverage is <b>EBITDA ÷ combined debt service</b>. EBITDA starts at net income, adds interest and depreciation,
+    then takes only the add-backs a lender can document: the owner's pay above a market manager, genuine one-time
+    expenses, and personal spending run through the business — less the costs the buyer inherits, such as deferred
+    capex, understated benefits and a rent step-up. Debt service is the SBA loan at the rate and term you enter,
+    with the upfront guaranty fee financed.</p>
+  <p>The equity test is measured against <b>total project cost</b>, not the asking price, and an Initial Acquisition
+    needs 10% that cannot be reduced. A seller note on full standby can count toward it, but standby debt, seller
+    standby and minority equity together may fund <b>at most half</b> of the injection — which is why a generous
+    seller note does not replace your cash.</p>
+
+  <h2 class="section">Questions</h2>
+  <div class="faq" id="faq">
+    <details><summary>Why does the seller's SDE look so much bigger than the number you use?</summary>
+      <p>Brokers add back all of the owner's pay and every perk. A lender adds back only what exceeds the market salary
+        for the job, and then subtracts the costs the buyer will carry. On the example in this page that removes
+        $94,800 of the seller's claim — and the price has to be tested on what remains.</p></details>
+    <details><summary>Is 1.25x the rule for every SBA acquisition?</summary>
+      <p>Under SOP 50 10 8.1, effective 1 October 2026, an Initial Acquisition, an Owner Buyout and an ESOP are tested
+        at 1.25x; a Business Expansion at 1.15x. Coverage is measured on historical or adjusted historical earnings —
+        the last fiscal year or the average of the last two — and projections may not be relied on.</p></details>
+    <details><summary>Can the seller finance part of the price?</summary>
+      <p>Yes, but a seller note counts as equity only if it is subordinated and on full standby — no principal or
+        interest for the life of the SBA loan — and limited sources may fund no more than half of the required
+        injection. A seller note with payments is debt service: it lowers your coverage and is amortised at no more
+        than ten years for the test.</p></details>
+    <details><summary>What does the upfront guaranty fee cost?</summary>
+      <p>For FY2026 the fee is banded on the gross loan amount and charged on the guaranteed portion: 2% at or below
+        $150,000, 3% up to $700,000, and 3.5% of the guaranteed portion up to $1,000,000 plus 3.75% above that. The
+        calculator finances the fee by solving for the loan that includes it.</p></details>
+    <details><summary>Why is the market value lower than what the SBA will finance?</summary>
+      <p>Ten-year amortisation and a 10% injection let a buyer finance more than the resale market returns. BizBuySell's
+        Q3 2026 report puts the average cash-flow multiple for sales under $1,000,000 at 2.30x. That gap is not
+        free money — it is the risk you carry if you have to sell.</p></details>
+    <details><summary>What if my deal is a Business Expansion?</summary>
+      <p>Change the floor to 1.15x and re-run: the price ceiling rises by roughly 8%. The workbook's DSCR Test tab
+        carries both floors, and the equity injection for an expansion may be reduced or eliminated if the lender
+        documents sufficient liquidity.</p></details>
+    <details><summary>Does this decide whether the business is any good?</summary>
+      <p>No. It tests whether the price can carry the debt. Revenue concentration, lease term, key-person risk and
+        equipment condition are diligence questions — the workbook ships with 71 of them.</p></details>
+    <details><summary>Where do the rules come from?</summary>
+      <p>SBA SOP 50 10 8.1 (effective 1 October 2026), Appendix 15 for change-of-ownership credit standards and
+        Appendix 18 for rate ceilings; the FY2026 fee notice is SBA Information Notice 5000-872051; the market data is
+        the BizBuySell Insight Report for Q3 2026; the prime rate is the Federal Reserve H.15 series.</p></details>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p><b>DealCheck</b> — a free calculator from SoloOps. Educational model only: not an appraisal, a credit decision, or
+    financial, tax or legal advice. SBA rules, fees and lender overlays change; confirm every figure with your lender
+    and the current SOP 50 10. No cookies, no accounts, nothing stored.</p>
+  <p><a href="https://marketer0518-svg.github.io/">All free SoloOps calculators</a> ·
+    <a href="https://sololedger2026.gumroad.com">Gumroad store</a></p>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const money = v => (v < 0 ? '-$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US');
+const gpct = loan => loan <= 150000 ? 0.85 : 0.75;
+function feeOf(loan){
+  const g = loan * gpct(loan);
+  if (loan <= 150000) return g * 0.02;
+  if (loan <= 700000) return g * 0.03;
+  if (g <= 1000000) return g * 0.035;
+  return 1000000 * 0.035 + (g - 1000000) * 0.0375;
+}
+function pmt(rate, n, pv){ return rate === 0 ? pv / n : pv * rate / (1 - Math.pow(1 + rate, -n)); }
+function annualDS(loan, rate, years){ return pmt(rate/12, years*12, loan) * 12; }
+function stack(price){
+  const project = price + num('closing') + num('wc');
+  const e = num('eq');
+  const eqReq = project * e;
+  const standby = num('standby');
+  const cap = Math.min(standby, eqReq / 2);
+  const cash = eqReq - cap;
+  const base = project - eqReq - (standby - cap);
+  let fee = feeOf(base), loan = base + fee;
+  for (let i = 0; i < 6; i++){ fee = feeOf(loan); loan = base + fee; }
+  return {project, eqReq, cap, cash, base, fee, loan};
+}
+function ebitda(){ return num('ni') + num('int') + num('da'); }
+function adjEbitda(){ return ebitda() + num('disc') + (num('owner') - num('mgr')) - num('capex') - num('health') - num('rent'); }
+function compute(){
+  const rate = num('rate'), years = Math.max(1, num('term'));
+  const eb = ebitda(), adj = adjEbitda();
+  const sde = eb + num('owner') + num('disc');
+  const buyerSde = adj + num('mgr');
+  const st = stack(num('ask'));
+  const ds = annualDS(st.loan, rate, years);
+  const dscr = ds ? adj / ds : 0;
+  const dsCap = adj / 1.25;
+  const maxLoan = annualDS(1, rate, years) ? dsCap / annualDS(1, rate, years) : 0;
+  const r = maxLoan <= 700000 ? 0.03 : 0.035;
+  const maxPrice = ((maxLoan * (1 - 0.75 * r)) + num('standby')) / (1 - num('eq') / 2) - num('closing') - num('wc');
+
+  $('rDscr').textContent = dscr.toFixed(2) + 'x';
+  $('rVerdict').textContent = dscr >= 1.25 ? 'Clears the 1.25x floor' : 'Below 1.25x — the loan does not clear';
+  $('rVerdict').className = 'verdict ' + (dscr >= 1.25 ? 'pass' : 'fail');
+  $('rEbitda').textContent = money(eb);
+  $('rSde').textContent = money(sde);
+  $('rAdj').textContent = money(adj);
+  $('rBuyerSde').textContent = money(buyerSde);
+  $('rProject').textContent = money(st.project);
+  $('rEquity').textContent = money(st.eqReq);
+  $('rStandbyCap').textContent = money(st.cap);
+  $('rCash').textContent = money(st.cash);
+  $('rLoan').textContent = money(st.loan);
+  $('rFee').textContent = money(st.fee);
+  $('rDs').textContent = money(ds);
+  $('rMax').textContent = money(maxPrice);
+  const gap = num('ask') - maxPrice;
+  $('rGap').textContent = gap > 0 ? money(gap) + ' over' : money(-gap) + ' of room';
+  $('rMarket').textContent = money(buyerSde * 2.30);
+}
+document.querySelectorAll('input').forEach(el => el.addEventListener('input', compute));
+compute();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DealCheck — SBA 7(a) Acquisition Calculator",
+"applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://marketer0518-svg.github.io/dealcheck/",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+"description":"Rebuild a seller's SDE, apply the SBA 10% equity injection and standby seller-note cap, and test a small-business acquisition against the 1.25x debt service coverage floor in SOP 50 10 8.1.",
+"isAccessibleForFree":true}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why does the seller's SDE look so much bigger than the number you use?","acceptedAnswer":{"@type":"Answer","text":"Brokers add back all of the owner's pay and every perk. A lender adds back only what exceeds the market salary for the job, and then subtracts the costs the buyer will carry. On the example in this page that removes $94,800 of the seller's claim."}},
+{"@type":"Question","name":"Is 1.25x the rule for every SBA acquisition?","acceptedAnswer":{"@type":"Answer","text":"Under SOP 50 10 8.1, effective 1 October 2026, an Initial Acquisition, an Owner Buyout and an ESOP are tested at 1.25x; a Business Expansion at 1.15x. Coverage is measured on historical or adjusted historical earnings and projections may not be relied on."}},
+{"@type":"Question","name":"Can the seller finance part of the price?","acceptedAnswer":{"@type":"Answer","text":"Yes, but a seller note counts as equity only if it is subordinated and on full standby - no principal or interest for the life of the SBA loan - and limited sources may fund no more than half of the required injection. A seller note with payments is debt service and is amortised at no more than ten years for the test."}},
+{"@type":"Question","name":"What does the upfront guaranty fee cost?","acceptedAnswer":{"@type":"Answer","text":"For FY2026 the fee is banded on the gross loan amount and charged on the guaranteed portion: 2% at or below $150,000, 3% up to $700,000, and 3.5% of the guaranteed portion up to $1,000,000 plus 3.75% above that."}},
+{"@type":"Question","name":"Why is the market value lower than what the SBA will finance?","acceptedAnswer":{"@type":"Answer","text":"Ten-year amortisation and a 10% injection let a buyer finance more than the resale market returns. BizBuySell's Q3 2026 report puts the average cash-flow multiple for sales under $1,000,000 at 2.30x. That gap is the risk you carry if you have to sell."}},
+{"@type":"Question","name":"What if my deal is a Business Expansion?","acceptedAnswer":{"@type":"Answer","text":"Change the floor to 1.15x and re-run: the price ceiling rises by roughly 8%. The equity injection for an expansion may be reduced or eliminated if the lender documents sufficient liquidity."}},
+{"@type":"Question","name":"Does this decide whether the business is any good?","acceptedAnswer":{"@type":"Answer","text":"No. It tests whether the price can carry the debt. Revenue concentration, lease term, key-person risk and equipment condition are diligence questions."}},
+{"@type":"Question","name":"Where do the rules come from?","acceptedAnswer":{"@type":"Answer","text":"SBA SOP 50 10 8.1 (effective 1 October 2026), Appendix 15 for change-of-ownership credit standards and Appendix 18 for rate ceilings; SBA Information Notice 5000-872051 for FY2026 fees; the BizBuySell Insight Report for Q3 2026; the Federal Reserve H.15 series for the prime rate."}}
+]}
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NNN Lease Cost Calculator — What a retail lease really costs per sq ft (2026)</title>
+<meta name="description" content="Free calculator for US retail leases: add base rent, CAM, property tax, insurance and the management fee into one all-in occupancy cost, then test it against your sales and a rent-to-sales ceiling. No signup.">
+<link rel="canonical" href="https://marketer0518-svg.github.io/leasecheck/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NNN Lease Cost Calculator — the number behind the quote">
+<meta property="og:description" content="Base rent plus CAM, tax, insurance and management fee, grossed up to the all-in occupancy cost — and the rent-to-sales ratio that decides whether the store survives the lease.">
+<meta property="og:url" content="https://marketer0518-svg.github.io/leasecheck/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1220'/%3E%3Crect x='7' y='9' width='18' height='14' rx='2' fill='none' stroke='%230E6BA8' stroke-width='2.5'/%3E%3Cpath d='M7 14 H25' stroke='%230E6BA8' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#0B1220;--ink2:#1E2A3A;--accent:#0E6BA8;--paper:#F7F9FC;--line:#DBE3EE;--muted:#5B6672;--ok:#2E7D5B;--bad:#C0392B;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:#16202e;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:#e9eef5}
+header .wrap{padding:16px 18px 26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.mark{width:26px;height:26px;border-radius:6px;background:#0E6BA8}
+h1{font-size:1.7rem;line-height:1.22;margin:18px 0 8px;letter-spacing:-.3px}
+.lede{margin:0;color:#c3d2e6;max-width:60ch}
+.pill{display:inline-block;margin-top:14px;font-size:.76rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:#7fb3dd;color:#0B1220;border-radius:99px;padding:4px 10px}
+main{padding:26px 0 10px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.grid{grid-template-columns:1.05fr .95fr;align-items:start}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h2{font-size:1rem;margin:0 0 2px}
+.card .sub{margin:0 0 12px;color:var(--muted);font-size:.86rem}
+.field{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin-bottom:7px}
+.field label{font-size:.86rem;color:#2b3a4d}
+.field input{width:100%;padding:7px 9px;border:1px solid #b9c8da;border-radius:8px;background:#DCEBFA;font:inherit;font-size:.9rem;font-weight:600;color:#12406e;text-align:right}
+.field input:focus{outline:2px solid #7fb3dd;outline-offset:1px}
+.sec{font-size:.72rem;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--accent);margin:14px 0 7px;border-top:1px solid var(--line);padding-top:10px}
+.res{background:#0B1220;color:#e9eef5;border-radius:var(--radius);padding:18px}
+.res .k{font-size:.72rem;letter-spacing:1.2px;text-transform:uppercase;color:#8fb6d8;font-weight:700}
+.res .big{font-size:2.6rem;font-weight:800;letter-spacing:-1.5px;line-height:1}
+.verdict{margin-top:8px;font-weight:700;font-size:.95rem;padding:7px 10px;border-radius:8px;display:inline-block}
+.pass{background:#1f5c43;color:#d8f3e5}
+.fail{background:#6d2318;color:#ffd9d2}
+.rows{margin-top:14px;border-top:1px solid #24314a}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #1b273a;font-size:.88rem}
+.row span:first-child{color:#b9c6d6}
+.row b{font-variant-numeric:tabular-nums}
+.note{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.cta{background:#fff;border:1px solid #e3cfa9;border-left:4px solid #C2761A;border-radius:12px;padding:14px 16px;margin:18px 0}
+.cta b{display:block;font-size:1rem;margin-bottom:3px}
+.cta p{margin:0 0 10px;font-size:.9rem;color:#33445c}
+.btn{display:inline-block;background:#0B1220;color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;padding:10px 15px;border-radius:9px}
+h2.section{font-size:1.15rem;margin:28px 0 8px}
+.faq{border-top:1px solid var(--line);padding-top:6px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details p{margin:8px 0 0;font-size:.9rem;color:#33445c}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:18px 0 34px;font-size:.84rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>LeaseCheck · SoloOps</span></div>
+    <h1>What does this lease really cost?</h1>
+    <p class="lede">Base rent is the quote. CAM, property tax, insurance and the management fee are the bill. Add them up,
+      then test the total against your sales — the ratio that decides whether the store survives the term.</p>
+    <span class="pill">Free · US retail NNN · 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>The space</h2>
+      <p class="sub">Blue fields are inputs; every figure recalculates as you type.</p>
+
+      <div class="sec">Size and base rent</div>
+      <div class="field"><label for="gla">Rentable area (sq ft)</label><input id="gla" type="number" value="2400" min="1" step="50"></div>
+      <div class="field"><label for="base">Year-1 base rent per sq ft</label><input id="base" type="number" value="32" step="0.5"></div>
+      <div class="field"><label for="esc">Annual escalation on base rent</label><input id="esc" type="number" value="0.03" step="0.005"></div>
+      <div class="field"><label for="term">Term (years)</label><input id="term" type="number" value="5" min="1" max="20" step="1"></div>
+
+      <div class="sec">Operating expenses (NNN), per sq ft</div>
+      <div class="field"><label for="cam">CAM, excluding management</label><input id="cam" type="number" value="4.12" step="0.05"></div>
+      <div class="field"><label for="tax">Real property tax, your share</label><input id="tax" type="number" value="4.20" step="0.05"></div>
+      <div class="field"><label for="ins">Insurance, your share</label><input id="ins" type="number" value="1.10" step="0.05"></div>
+      <div class="field"><label for="mgmt">Management fee, % of base rent</label><input id="mgmt" type="number" value="0.04" step="0.005"></div>
+      <div class="field"><label for="nnnesc">Annual escalation on NNN</label><input id="nnnesc" type="number" value="0.04" step="0.005"></div>
+      <div class="field"><label for="prior">Last year's actual NNN, per sq ft</label><input id="prior" type="number" value="9.85" step="0.05"></div>
+
+      <div class="sec">Allowance and sales</div>
+      <div class="field"><label for="ti">TI allowance per sq ft</label><input id="ti" type="number" value="30" step="1"></div>
+      <div class="field"><label for="free">Free base-rent months</label><input id="free" type="number" value="3" min="0" step="1"></div>
+      <div class="field"><label for="sales">Projected first-year sales</label><input id="sales" type="number" value="1050000" step="10000"></div>
+      <div class="field"><label for="cap">Occupancy ratio ceiling</label><input id="cap" type="number" value="0.10" step="0.01"></div>
+    </section>
+
+    <section>
+      <div class="res">
+        <div class="k">All-in occupancy cost, year 1</div>
+        <div class="big" id="rTotal">$102,480</div>
+        <div class="verdict pass" id="rVerdict">9.8% of sales — inside your 10% ceiling</div>
+        <div class="rows">
+          <div class="row"><span>Base rent, year 1</span><b id="rBase">$76,800</b></div>
+          <div class="row"><span>Operating expenses, year 1</span><b id="rNnn">$25,680</b></div>
+          <div class="row"><span>NNN per sq ft</span><b id="rNnnPsf">$10.70</b></div>
+          <div class="row"><span>All-in per sq ft</span><b id="rPsf">$42.70</b></div>
+          <div class="row"><span>All-in per month</span><b id="rMonth">$8,540</b></div>
+          <div class="row"><span>Estimate above last year's actual</span><b id="rGap">$2,040</b></div>
+          <div class="row"><span>Total occupancy cost over the term</span><b id="rTerm">$546,833</b></div>
+          <div class="row"><span>Net effective rent per sq ft per year</span><b id="rNer">$37.97</b></div>
+          <div class="row"><span>Occupancy cost as a share of sales</span><b id="rRatio">9.76%</b></div>
+          <div class="row"><span>Sales needed to stay under the ceiling</span><b id="rBe">$1,024,800</b></div>
+          <div class="row"><span>All-in per sq ft in the final year</span><b id="rLast">$48.53</b></div>
+        </div>
+        <p class="note" style="color:#9fb3c8">Estimates only. Not legal, tax or financial advice — read the lease.</p>
+      </div>
+
+      <div class="cta">
+        <b>The free calculator stops here.</b>
+        <p>The $49 LeaseCheck workbook adds the CAM reconciliation audit, the five-year escalation schedule with a CPI
+          comparison, the TI and net-effective-rent build, the percentage-rent breakpoint, and 48 lease clauses with
+          status drop-downs — all live formulas.</p>
+        <a class="btn" href="https://sololedger2026.gumroad.com/l/leasecheck">Get the workbook — $49 →</a>
+      </div>
+    </section>
+  </div>
+
+  <h2 class="section">How the gross-up works</h2>
+  <p>A triple-net lease passes the tenant's share of the property's operating costs. On top of base rent you pay
+    CAM, your share of real property tax and insurance, and often a management fee calculated on the rent itself.
+    The sum is the occupancy cost, and dividing it by sales gives the ratio a retailer watches: how much of every
+    dollar of revenue goes to the roof over it.</p>
+  <p>Two numbers are usually understated in a proposal: the NNN estimate, which is built before the tax bill and the
+    insurance renewal are known, and the escalation, which compounds on both the base rent and the NNN. Add the
+    estimate, the historical gap and the escalator, and you have the year-five bill.</p>
+
+  <h2 class="section">Questions</h2>
+  <div class="faq" id="faq">
+    <details><summary>Why is the all-in cost so much higher than the quoted rent?</summary>
+      <p>Because the quote is base rent only. On the example in this page, $32.00/sq ft of base rent becomes $42.70/sq ft
+        once CAM, tax, insurance and a 4% management fee are added — a third more than the number on the flyer.</p></details>
+    <details><summary>What is NNN?</summary>
+      <p>A triple-net lease makes the tenant responsible for its share of property tax, insurance and common area
+        maintenance in addition to base rent. The share is normally your gross leasable area divided by the center's
+        total GLA.</p></details>
+    <details><summary>What is a safe rent-to-sales ratio?</summary>
+      <p>There is no universal number: a grocer and a restaurant carry very different occupancy loads. The method is what
+        matters — pick a ceiling before you negotiate, test the site against it in year one and in the final year, and
+        walk away from sites that cannot reach it.</p></details>
+    <details><summary>What is net effective rent?</summary>
+      <p>Total occupancy cost over the term, less free rent and the TI allowance, divided by the term and the area. It is
+        the only way to compare an offer at $32 with three months free against an offer at $29 with nothing.</p></details>
+    <details><summary>What is a natural breakpoint?</summary>
+      <p>Base rent divided by the percentage rent rate: the sales level at which percentage rent equals base rent. Above
+        it, the lease's percentage clause starts charging a second rent.</p></details>
+    <details><summary>How is retail space measured?</summary>
+      <p>In gross leasable area (GLA) under the BOMA Retail Standard: the enclosed floor area for your exclusive use,
+        measured to the centreline of demising walls. Common areas are not in your GLA; they are recovered through CAM
+        by GLA share.</p></details>
+    <details><summary>What should I ask the landlord before signing?</summary>
+      <p>The last three years of reconciliation statements, whether there is a CAM cap and what it excludes, whether the
+        management fee is charged on rent, who pays for roof and structure, and the TI payment conditions and clawback.</p></details>
+    <details><summary>Does this replace a lease attorney?</summary>
+      <p>No. US commercial leases are governed by the contract and state law, and clause language controls. This tool
+        shows you the arithmetic; an attorney reads the clauses that decide who pays.</p></details>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p><b>LeaseCheck</b> — a free calculator from SoloOps. Educational model only: not legal, tax or financial advice, and
+    not a substitute for reading your lease. Management fee ranges, CAM caps and audit rights are negotiated terms, not
+    statutory defaults. No cookies, no accounts, nothing stored.</p>
+  <p><a href="https://marketer0518-svg.github.io/">All free SoloOps calculators</a> ·
+    <a href="https://sololedger2026.gumroad.com">Gumroad store</a></p>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const money = v => (v < 0 ? '-$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US');
+const psf = v => '$' + v.toFixed(2);
+function compute(){
+  const gla = num('gla'), b0 = num('base'), esc = num('esc'), term = Math.max(1, Math.round(num('term')));
+  const nnn0 = num('cam') + num('tax') + num('ins') + num('mgmt') * b0;
+  const nesc = num('nnnesc');
+  const y1base = b0 * gla, y1nnn = nnn0 * gla, y1total = y1base + y1nnn;
+  let total = 0, last = 0;
+  for (let y = 1; y <= term; y++){
+    const b = b0 * Math.pow(1 + esc, y - 1), n = nnn0 * Math.pow(1 + nesc, y - 1);
+    total += (b + n) * gla;
+    last = b + n;
+  }
+  const free = y1base / 12 * num('free');
+  const ti = num('ti') * gla;
+  const netEff = total - free - ti;
+  const ratio = num('sales') ? y1total / num('sales') : 0;
+  const cap = num('cap');
+  $('rTotal').textContent = money(y1total);
+  $('rBase').textContent = money(y1base);
+  $('rNnn').textContent = money(y1nnn);
+  $('rNnnPsf').textContent = psf(nnn0);
+  $('rPsf').textContent = psf(y1total / gla);
+  $('rMonth').textContent = money(y1total / 12);
+  $('rGap').textContent = money((nnn0 - num('prior')) * gla);
+  $('rTerm').textContent = money(total);
+  $('rNer').textContent = psf(netEff / term / gla);
+  $('rRatio').textContent = (ratio * 100).toFixed(2) + '%';
+  $('rBe').textContent = money(cap ? y1total / cap : 0);
+  $('rLast').textContent = psf(last);
+  $('rVerdict').textContent = ratio <= cap
+    ? (ratio * 100).toFixed(1) + '% of sales — inside your ' + (cap * 100).toFixed(0) + '% ceiling'
+    : (ratio * 100).toFixed(1) + '% of sales — over your ' + (cap * 100).toFixed(0) + '% ceiling';
+  $('rVerdict').className = 'verdict ' + (ratio <= cap ? 'pass' : 'fail');
+}
+document.querySelectorAll('input').forEach(el => el.addEventListener('input', compute));
+compute();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LeaseCheck — NNN Retail Lease Cost Calculator",
+"applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://marketer0518-svg.github.io/leasecheck/",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+"description":"Add base rent, CAM, property tax, insurance and management fee into one all-in occupancy cost for a US retail lease, and test it against sales with a rent-to-sales ceiling.","isAccessibleForFree":true}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why is the all-in cost so much higher than the quoted rent?","acceptedAnswer":{"@type":"Answer","text":"Because the quote is base rent only. On the example in this page, $32.00/sq ft of base rent becomes $42.70/sq ft once CAM, tax, insurance and a 4% management fee are added."}},
+{"@type":"Question","name":"What is NNN?","acceptedAnswer":{"@type":"Answer","text":"A triple-net lease makes the tenant responsible for its share of property tax, insurance and common area maintenance in addition to base rent. The share is normally your gross leasable area divided by the center's total GLA."}},
+{"@type":"Question","name":"What is a safe rent-to-sales ratio?","acceptedAnswer":{"@type":"Answer","text":"There is no universal number: a grocer and a restaurant carry very different occupancy loads. Pick a ceiling before you negotiate, test the site in year one and in the final year, and walk away from sites that cannot reach it."}},
+{"@type":"Question","name":"What is net effective rent?","acceptedAnswer":{"@type":"Answer","text":"Total occupancy cost over the term, less free rent and the TI allowance, divided by the term and the area. It is the only way to compare an offer at $32 with three months free against an offer at $29 with nothing."}},
+{"@type":"Question","name":"What is a natural breakpoint?","acceptedAnswer":{"@type":"Answer","text":"Base rent divided by the percentage rent rate: the sales level at which percentage rent equals base rent."}},
+{"@type":"Question","name":"How is retail space measured?","acceptedAnswer":{"@type":"Answer","text":"In gross leasable area (GLA) under the BOMA Retail Standard: the enclosed floor area for your exclusive use, measured to the centreline of demising walls. Common areas are not in your GLA."}},
+{"@type":"Question","name":"What should I ask the landlord before signing?","acceptedAnswer":{"@type":"Answer","text":"The last three years of reconciliation statements, whether there is a CAM cap and what it excludes, whether the management fee is charged on rent, who pays for roof and structure, and the TI payment conditions and clawback."}},
+{"@type":"Question","name":"Does this replace a lease attorney?","acceptedAnswer":{"@type":"Answer","text":"No. US commercial leases are governed by the contract and state law, and clause language controls. This tool shows the arithmetic; an attorney reads the clauses that decide who pays."}}
+]}
+</script>
+</body>
+</html>
